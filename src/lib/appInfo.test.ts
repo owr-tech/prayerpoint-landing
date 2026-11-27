@@ -2,37 +2,58 @@ import { describe, expect, it } from 'vitest';
 import { parseAppInfo } from './appInfo';
 
 const RAW = `---
-title: PrayerPoint
-tagline: A calmer way to pray.
-ctaLabel: Join the waitlist
+title: Prayerpoint
+tagline: Prier, Évangéliser, Créer
+ctaLabel: Rejoindre la liste
+eyebrow: LISTE D'ATTENTE
+headlineAccent: ensemble.
 ---
 
 ## Features
-- Daily reminders
-- Private prayer wall
+- 0 € — C'est gratuit.
+- 3 — Un lieu, une heure, une communauté.
+
+## Valeurs
+- Maintenir la flamme :: Reste fidèle chaque jour.
+- Témoigner de Christ :: Laisse l'amour couler.
 
 ## About
-We are building a quieter place to pray.
+Prayerpoint est en cours de développement.
 `;
 
 describe('parseAppInfo', () => {
-  it('reads frontmatter scalars', () => {
+  it('reads the known frontmatter scalars', () => {
     expect(parseAppInfo(RAW)).toMatchObject({
-      title: 'PrayerPoint',
-      tagline: 'A calmer way to pray.',
-      ctaLabel: 'Join the waitlist',
+      title: 'Prayerpoint',
+      tagline: 'Prier, Évangéliser, Créer',
+      ctaLabel: 'Rejoindre la liste',
+    });
+  });
+
+  it('keeps arbitrary frontmatter keys in copy', () => {
+    expect(parseAppInfo(RAW).copy).toMatchObject({
+      eyebrow: "LISTE D'ATTENTE",
+      headlineAccent: 'ensemble.',
     });
   });
 
   it('collects feature bullets under ## Features', () => {
-    expect(parseAppInfo(RAW).features).toEqual(['Daily reminders', 'Private prayer wall']);
+    expect(parseAppInfo(RAW).features).toEqual(['0 € — C\'est gratuit.', '3 — Un lieu, une heure, une communauté.']);
   });
 
-  it('falls back to defaults for missing values', () => {
+  it('splits ## Valeurs bullets on the double colon separator', () => {
+    expect(parseAppInfo(RAW).values).toEqual([
+      { title: 'Maintenir la flamme', body: 'Reste fidèle chaque jour.' },
+      { title: 'Témoigner de Christ', body: "Laisse l'amour couler." },
+    ]);
+  });
+
+  it('falls back to French defaults for missing values', () => {
     const info = parseAppInfo('');
-    expect(info.title).toBe('PrayerPoint');
-    expect(info.tagline).toBe('A calmer way to pray every day.');
+    expect(info.title).toBe('Prayerpoint');
+    expect(info.tagline).toBe('Prier, Évangéliser, Créer');
+    expect(info.values).toEqual([]);
     expect(info.features).toEqual([]);
-    expect(info.about).toEqual([]);
+    expect(info.copy).toEqual({});
   });
 });
