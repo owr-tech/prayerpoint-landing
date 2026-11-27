@@ -48,6 +48,21 @@ describe('landing page from the Claude Design frame', () => {
     }
   });
 
+  it('uses the design grid and row spacing in the features section', () => {
+    render(<App />);
+    const section = screen.getByRole('heading', { name: 'Une application pour prier ensemble' }).closest('section')!;
+    expect(section).toHaveClass('gap-10', 'lg:h-[800px]');
+    const grid = section.querySelector('.grid')!;
+    expect(grid.parentElement).toHaveClass('flex', 'flex-col', 'gap-10');
+    expect(grid).toHaveClass('gap-6', 'lg:grid-cols-3');
+    expect(grid).not.toHaveClass('mt-10');
+    const row = grid.nextElementSibling!;
+    expect(row).toHaveClass('justify-center', 'gap-6', '-mt-4');
+    const card = section.querySelector('.feature-card')!;
+    expect(card.querySelector('h3')).toHaveClass('mt-[6px]', 'leading-[1.2]');
+    expect(card.querySelector('p')).toHaveClass('leading-[1.55]');
+  });
+
   it('places the app screens showcase between features and the yellow band', () => {
     render(<App />);
     const features = screen.getByRole('heading', { name: 'Une application pour prier ensemble' });

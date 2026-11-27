@@ -31,8 +31,8 @@ function FeatureCard({ card, index }: { card: { title: string; body: string }; i
       <span className="flex size-14 items-center justify-center rounded-full bg-primary text-white">
         <FeatureIcon index={index} />
       </span>
-      <h3 className="mt-1 font-heading text-[21px] font-semibold">{card.title}</h3>
-      <p className="text-base leading-relaxed text-muted-foreground">{card.body}</p>
+      <h3 className="mt-[6px] font-heading text-[21px] leading-[1.2] font-semibold">{card.title}</h3>
+      <p className="text-base leading-[1.55] text-muted-foreground">{card.body}</p>
     </article>
   );
 }
@@ -76,12 +76,12 @@ export default function App() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-20 sm:py-[72px]" aria-label="Fonctionnalités">
-        <div className="mx-auto max-w-[1120px]">
+      <section className="flex flex-col gap-10 px-5 py-16 sm:px-20 sm:py-[72px] lg:h-[800px]" aria-label="Fonctionnalités">
+        <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
           <h2 className="text-center font-heading text-[32px] font-bold sm:text-[40px]">
             {copy('featuresTitle', 'Une application pour prier ensemble')}
           </h2>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {info.cards.slice(0, 3).map((card, index) => (
               <FeatureCard key={card.title} card={card} index={index} />
             ))}
