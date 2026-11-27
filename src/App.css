@@ -1,0 +1,29 @@
+.page { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.hero { text-align: center; padding: 3rem 0; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 0.75rem; }
+.tagline { font-size: 1.15rem; color: #53637a; margin: 0 0 2rem; }
+
+.waitlist { display: grid; gap: 0.75rem; max-width: 26rem; margin: 0 auto; text-align: left; }
+.mode-switch { display: flex; gap: 0.5rem; }
+.mode-switch button {
+  flex: 1; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 0.5rem;
+  background: #fff; cursor: pointer; font: inherit;
+}
+.mode-switch button[aria-pressed="true"] { background: #1b2430; color: #fff; border-color: #1b2430; }
+.waitlist input {
+  width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.5rem;
+  font: inherit;
+}
+.waitlist button[type="submit"] {
+  padding: 0.75rem; border: 0; border-radius: 0.5rem; background: #2f6df6;
+  color: #fff; font: inherit; cursor: pointer;
+}
+.waitlist button:disabled { opacity: 0.6; cursor: wait; }
+.waitlist [role="alert"] { color: #b42318; margin: 0; }
+.waitlist [role="status"] { color: #067647; margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.features, .about { margin-top: 3rem; }
+.features h2, .about h2 { font-size: 1.25rem; }
+.features ul { line-height: 1.9; color: #344054; }
+.about p { line-height: 1.7; color: #344054; }
