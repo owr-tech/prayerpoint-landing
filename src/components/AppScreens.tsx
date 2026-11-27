@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { LABELS } from '../lib/i18n';
+import { useLocale } from '../lib/locale';
 
 const SCREEN_STYLE = {
   width: 390,
@@ -235,20 +237,23 @@ function RequestScreen() {
 }
 
 export function AppScreens() {
+  const { locale } = useLocale();
+  const labels = LABELS[locale];
+
   return (
     <section style={{ background: '#FFF1BF', padding: '72px 80px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
-      <h2 style={{ margin: 0, font: '700 40px Poppins, sans-serif' }}>Découvre les premiers écrans</h2>
+      <h2 style={{ margin: 0, font: '700 40px Poppins, sans-serif' }}>{labels.screensTitle}</h2>
       <p style={{ margin: '0 0 28px', fontSize: 18, color: '#1A1A1A' }}>
-        Trouve un point de prière, rejoins ta communauté et partage tes requêtes.
+        {labels.screensSubtitle}
       </p>
       <div className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:gap-14">
-        <PhoneFrame caption="Prie avec ta communauté" detail="Requêtes, prédications et rencontres du groupe.">
+        <PhoneFrame caption={labels.screenCaptionCommunity} detail={labels.screenDetailCommunity}>
           <CommunityScreen />
         </PhoneFrame>
-        <PhoneFrame featured caption="Trouve un point de prière" detail="Autour de toi, dans un rayon de 15 km.">
+        <PhoneFrame featured caption={labels.screenCaptionPoints} detail={labels.screenDetailPoints}>
           <PrayerPointsScreen />
         </PhoneFrame>
-        <PhoneFrame caption="Partage ta requête" detail="Pour toi ou un proche, avec l'option anonyme.">
+        <PhoneFrame caption={labels.screenCaptionRequest} detail={labels.screenDetailRequest}>
           <RequestScreen />
         </PhoneFrame>
       </div>

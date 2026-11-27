@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
+import { LocaleProvider } from './lib/locale';
 
 describe('landing page from the Claude Design frame', () => {
   it('renders the header and the red hero copy verbatim', () => {
@@ -56,6 +58,22 @@ describe('landing page from the Claude Design frame', () => {
     const closing = screen.getByRole('heading', { name: 'Sois parmi les premiers' });
     expect(band.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(faq.compareDocumentPosition(closing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('switches the whole page to English', async () => {
+    const user = userEvent.setup();
+    render(
+      <LocaleProvider>
+        <App />
+      </LocaleProvider>,
+    );
+    await user.click(screen.getByRole('button', { name: 'EN' }));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Praying on your own is good. Find those who pray near you too.',
+    );
+    expect(screen.getByRole('heading', { name: 'Frequently asked questions' })).toBeInTheDocument();
+    expect(screen.getByText('An app to pray and witness for Jesus together')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Join the list' })).toHaveLength(2);
   });
 
   it('uses the design grid and row spacing in the features section', () => {

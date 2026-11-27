@@ -1,14 +1,12 @@
-import raw from '../content/app-info.md?raw';
 import { Button } from '@/components/ui/button';
 import { AppScreens } from './components/AppScreens';
 import { BrandMark } from './components/BrandMark';
 import { FaqSection } from './components/FaqSection';
+import { LocaleSwitcher } from './components/LocaleSwitcher';
 import { WaitlistForm } from './components/WaitlistForm';
-import { parseAppInfo } from './lib/appInfo';
+import { CONTENT, LABELS } from './lib/i18n';
+import { useLocale } from './lib/locale';
 import './App.css';
-
-const info = parseAppInfo(raw);
-const copy = (key: string, fallback: string) => info.copy[key] ?? fallback;
 const FEATURE_ICONS = [
   { label: 'Lieu', path: 'M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z' },
   { label: 'Cœur', path: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' },
@@ -39,6 +37,10 @@ function FeatureCard({ card, index }: { card: { title: string; body: string }; i
 }
 
 export default function App() {
+  const { locale } = useLocale();
+  const info = CONTENT[locale];
+  const copy = (key: string, fallback: string) => info.copy[key] ?? fallback;
+  const labels = LABELS[locale];
   const invalidMessage = copy('invalidMessage', 'Saisis un contact valide.');
   const successMessage = copy('successMessage', 'Tu es sur la liste — on te prévient bientôt.');
 
@@ -49,13 +51,16 @@ export default function App() {
           <BrandMark />
           <span className="font-heading text-2xl font-bold">Prayerpoint</span>
         </span>
-        <Button
+        <div className="flex items-center gap-2">
+          <LocaleSwitcher />
+          <Button
           type="button"
           className="hidden h-12 rounded-full px-6 font-heading text-[15px] font-semibold sm:inline-flex"
           onClick={() => document.getElementById('waitlist')?.scrollIntoView?.({ behavior: 'smooth' })}
         >
           {copy('topbarCta', "Rejoindre la liste d'attente")}
-        </Button>
+          </Button>
+        </div>
       </header>
 
       <section className="bg-primary px-5 py-16 text-primary-foreground sm:px-20">
@@ -77,7 +82,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-10 px-5 py-16 sm:px-20 sm:py-[72px] lg:h-[800px]" aria-label="Fonctionnalités">
+      <section className="flex flex-col gap-10 px-5 py-16 sm:px-20 sm:py-[72px] lg:h-[800px]" aria-label={labels.featuresAria}>
         <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
           <h2 className="text-center font-heading text-[32px] font-bold sm:text-[40px]">
             {copy('featuresTitle', 'Une application pour prier ensemble')}

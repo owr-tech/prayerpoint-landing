@@ -4,6 +4,8 @@ import { FaqSection } from './FaqSection';
 
 const QUESTIONS = [
   "Qu'est-ce que Prayerpoint ?",
+  'Notre vision',
+  "Notre plan d'action",
   'Comment trouver un point de prière près de moi ?',
   "Puis-je envoyer une requête sans donner mon nom ?",
   'Comment créer une communauté de prière ?',
@@ -14,7 +16,7 @@ const QUESTIONS = [
 ];
 
 describe('FaqSection', () => {
-  it('renders the heading and all eight design questions with their answers', () => {
+  it('renders the heading and all ten design questions with their answers', () => {
     render(<FaqSection />);
     expect(screen.getByRole('heading', { name: 'Questions fréquentes' })).toBeInTheDocument();
     for (const question of QUESTIONS) {
@@ -27,7 +29,7 @@ describe('FaqSection', () => {
   it('opens only the first answer by default', () => {
     render(<FaqSection />);
     const details = document.querySelectorAll('details[name="faq"]');
-    expect(details).toHaveLength(8);
+    expect(details).toHaveLength(10);
     expect(details[0].hasAttribute('open')).toBe(true);
     for (let i = 1; i < details.length; i += 1) {
       expect(details[i].hasAttribute('open')).toBe(false);
