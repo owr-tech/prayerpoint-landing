@@ -1,105 +1,103 @@
 import raw from '../content/app-info.md?raw';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import { Flame, Heart, Lightbulb, MapPin, Users } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { BrandMark } from './components/BrandMark';
-import { PhonePreview } from './components/PhonePreview';
 import { WaitlistForm } from './components/WaitlistForm';
 import { parseAppInfo } from './lib/appInfo';
 import './App.css';
 
 const info = parseAppInfo(raw);
 const copy = (key: string, fallback: string) => info.copy[key] ?? fallback;
+const FEATURE_ICONS = [MapPin, Heart, Flame, Users, Lightbulb];
 
 export default function App() {
+  const invalidMessage = copy('invalidMessage', 'Saisis un contact valide.');
+  const successMessage = copy('successMessage', 'Tu es sur la liste — on te prévient bientôt.');
+
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <header className="flex items-center justify-between gap-4 bg-primary px-6 py-4 text-primary-foreground">
-        <span className="flex items-center gap-2 font-semibold">
-          <BrandMark light /> Prayerpoint
+      <header className="flex h-[84px] items-center justify-between gap-4 px-5 sm:px-20">
+        <span className="flex items-center gap-2.5">
+          <BrandMark />
+          <span className="font-heading text-2xl font-bold">Prayerpoint</span>
         </span>
-        <Badge variant="secondary">{copy('topbarNote', 'BIENTÔT SUR ANDROID ET iOS')}</Badge>
+        <Button
+          type="button"
+          className="h-12 rounded-full px-6 font-heading text-[15px] font-semibold"
+          onClick={() => document.getElementById('waitlist')?.scrollIntoView?.({ behavior: 'smooth' })}
+        >
+          {copy('topbarCta', "Rejoindre la liste d'attente")}
+        </Button>
       </header>
 
-      <section className="bg-primary px-5 py-16 text-center text-primary-foreground sm:py-24">
-        <Badge variant="secondary" className="mb-6">
-          {copy('eyebrow', "LISTE D'ATTENTE")}
-        </Badge>
-        <h1 className="mx-auto max-w-4xl text-5xl leading-none font-bold tracking-tight text-balance sm:text-7xl">
-          {copy('headline', 'Viens, prions')}{' '}
-          <span className="block text-secondary">{copy('headlineAccent', 'ensemble.')}</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-balance text-primary-foreground/90">
-          {copy('intro', info.tagline)}
-        </p>
-        <div className="mt-10">
-          <WaitlistForm
-            ctaLabel={info.ctaLabel}
-            placeholder={copy('formPlaceholder', 'ton email ou ton numéro WhatsApp')}
-            invalidMessage={copy('invalidMessage', 'Saisis un email ou un numéro WhatsApp valide.')}
-            successMessage={copy('successMessage', 'Tu es sur la liste — on te prévient bientôt.')}
-          />
+      <section className="bg-primary px-5 py-16 text-primary-foreground sm:px-20">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 lg:grid-cols-[1fr_480px]">
+          <div className="flex flex-col gap-6">
+            <span className="self-start rounded-[20px] bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">
+              {copy('storeNote', 'Bientôt sur Play Store et App Store')}
+            </span>
+            <h1 className="font-heading text-[40px] font-extrabold leading-[1.08] text-balance sm:text-[56px]">
+              {copy('headline', 'Ne prie plus seul. Retrouve ceux qui prient près de toi.')}
+            </h1>
+            <p className="text-lg leading-relaxed text-balance sm:text-xl">
+              {copy('intro', 'Prayerpoint te connecte à des points de prière autour de toi.')}
+            </p>
+          </div>
+          <div id="waitlist" className="rounded-3xl bg-card p-8 text-card-foreground shadow-2xl">
+            <WaitlistForm showHeading initialMode="whatsapp" invalidMessage={invalidMessage} successMessage={successMessage} />
+          </div>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 border-b border-border px-5 py-12 sm:grid-cols-2 lg:grid-cols-4" aria-label="En bref">
-        {info.features.map((fact, index) => (
-          <Card key={index} className="fact h-full border-border bg-card text-center">
-            <CardContent className="flex flex-col gap-2 py-6">
-              <strong className="text-4xl font-bold text-primary">{String(index + 1).padStart(2, '0')}</strong>
-              <span className="text-sm text-muted-foreground">{fact}</span>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
-
-      <section className="px-5 py-16 text-center">
-        <Badge variant="outline" className="mb-4 text-primary">DANS L'APPLICATION</Badge>
-        <h2 className="mx-auto mb-10 max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">
-          {copy('previewTitle', 'Un point de prière près de chez toi.')}
-        </h2>
-        <PhonePreview />
-      </section>
-
-      <section className="grid grid-cols-1 gap-4 px-5 pb-16 sm:grid-cols-2 lg:grid-cols-3" aria-label="Nos valeurs">
-        {info.values.map((value) => (
-          <Card key={value.title} className="value h-full border-border bg-card">
-            <CardHeader>
-              <CardTitle className="text-primary">{value.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm leading-relaxed text-muted-foreground">{value.body}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </section>
-
-      <Separator />
-      <section className="mx-auto max-w-3xl px-5 py-16" aria-label="À propos">
-        <h2 className="mb-6 text-2xl font-semibold text-primary">À propos</h2>
-        <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
-          {info.about.map((block, index) => {
-            if (block.kind === 'heading') {
-              return <h3 key={index} className="mt-6 text-xl font-semibold text-primary">{block.text}</h3>;
-            }
-            if (block.kind === 'lead') {
-              return <p key={index} className="font-semibold text-foreground">{block.text}</p>;
-            }
-            if (block.kind === 'list') {
+      <section className="px-5 py-16 sm:px-20 sm:py-[72px]" aria-label="Fonctionnalités">
+        <div className="mx-auto max-w-[1120px]">
+          <h2 className="text-center font-heading text-[32px] font-bold sm:text-[40px]">
+            {copy('featuresTitle', 'Une application pour prier ensemble')}
+          </h2>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {info.cards.map((card, index) => {
+              const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
               return (
-                <ul key={index} className="ml-5 flex list-disc flex-col gap-1">
-                  {block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}
-                </ul>
+                <article key={card.title} className="feature-card flex flex-col gap-3.5 rounded-[20px] bg-muted p-7">
+                  <span className="flex size-14 items-center justify-center rounded-full bg-primary text-white">
+                    <Icon className="size-7" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-1 font-heading text-[21px] font-semibold">{card.title}</h3>
+                  <p className="text-base leading-relaxed text-muted-foreground">{card.body}</p>
+                </article>
               );
-            }
-            return <p key={index}>{block.text}</p>;
-          })}
+            })}
+          </div>
         </div>
       </section>
 
-      <footer className="flex flex-wrap items-center justify-center gap-3 bg-foreground px-5 py-8 text-background">
-        <BrandMark light />
-        <span className="text-sm">{copy('footerNote', info.tagline)}</span>
+      <section className="flex flex-col items-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20">
+        <h2 className="font-heading text-[40px] font-extrabold sm:text-[56px]">
+          {copy('bandTitle', 'Prier. Évangéliser. Créer.')}
+        </h2>
+        <p className="text-lg sm:text-xl">{copy('bandBody', 'Une communauté non confessionnelle.')}</p>
+      </section>
+
+      <section className="bg-muted px-5 py-16 text-center sm:px-20 sm:py-[72px]">
+        <h2 className="font-heading text-[32px] font-bold sm:text-[40px]">
+          {copy('closingTitle', 'Sois parmi les premiers')}
+        </h2>
+        <p className="mt-3 text-lg text-muted-foreground">
+          {copy('closingBody', 'Laisse ton WhatsApp ou ton email pour être prévenu du lancement.')}
+        </p>
+        <div className="mx-auto mt-5 w-full max-w-[520px] rounded-3xl bg-card p-8 text-left text-card-foreground shadow-sm">
+          <WaitlistForm initialMode="email" invalidMessage={invalidMessage} successMessage={successMessage} />
+        </div>
+      </section>
+
+      <footer className="flex h-24 flex-wrap items-center justify-between gap-4 border-t border-border px-5 sm:px-20">
+        <span className="flex items-center gap-2.5">
+          <BrandMark />
+          <span className="font-heading text-lg font-bold">Prayerpoint</span>
+        </span>
+        <span className="text-sm text-muted-foreground">
+          {copy('footerNote', '© 2026 Prayerpoint · Bientôt sur Play Store et App Store')}
+        </span>
       </footer>
     </main>
   );
