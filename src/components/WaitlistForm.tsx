@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { validateWaitlistEntry, type WaitlistType } from '../lib/validation';
+import { detectWaitlistType, validateWaitlistEntry } from '../lib/validation';
 
 type Status =
   | { kind: 'idle' }
@@ -7,16 +7,32 @@ type Status =
   | { kind: 'success' }
   | { kind: 'error'; message: string };
 
-export function WaitlistForm({ ctaLabel }: { ctaLabel: string }) {
-  const [type, setType] = useState<WaitlistType>('email');
+interface WaitlistFormProps {
+  ctaLabel: string;
+  placeholder: string;
+  invalidMessage: string;
+  successMessage: string;
+}
+
+export function WaitlistForm({
+  ctaLabel,
+  placeholder,
+  invalidMessage,
+  successMessage,
+}: WaitlistFormProps) {
   const [value, setValue] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const type = detectWaitlistType(value);
+    if (type === null) {
+      setStatus({ kind: 'error', message: invalidMessage });
+      return;
+    }
     const result = validateWaitlistEntry({ type, value });
     if (!result.ok) {
-      setStatus({ kind: 'error', message: result.error });
+      setStatus({ kind: 'error', message: invalidMessage });
       return;
     }
     setStatus({ kind: 'pending' });
@@ -27,50 +43,34 @@ export function WaitlistForm({ ctaLabel }: { ctaLabel: string }) {
         body: JSON.stringify({ type: result.type, value: result.value }),
       });
       if (!response.ok) {
-        const payload = (await response.json().catch(() => ({}))) as { error?: string };
-        setStatus({ kind: 'error', message: payload.error ?? 'Please try again later.' });
+        setStatus({ kind: 'error', message: invalidMessage });
         return;
       }
       setValue('');
       setStatus({ kind: 'success' });
     } catch {
-      setStatus({ kind: 'error', message: 'Something went wrong. Please try again.' });
+      setStatus({ kind: 'error', message: invalidMessage });
     }
-  }
-
-  function switchMode(next: WaitlistType) {
-    setType(next);
-    setValue('');
-    setStatus({ kind: 'idle' });
   }
 
   return (
     <form className="waitlist" onSubmit={handleSubmit} noValidate>
-      <div className="mode-switch" role="group" aria-label="Contact method">
-        <button type="button" aria-pressed={type === 'email'} onClick={() => switchMode('email')}>
-          Email
-        </button>
-        <button type="button" aria-pressed={type === 'whatsapp'} onClick={() => switchMode('whatsapp')}>
-          WhatsApp
-        </button>
-      </div>
-      <label className="sr-only" htmlFor="waitlist-value">
-        {type === 'email' ? 'Email address' : 'WhatsApp number'}
-      </label>
+      <label className="sr-only" htmlFor="waitlist-value">Email ou WhatsApp</label>
       <input
         id="waitlist-value"
-        type={type === 'email' ? 'email' : 'tel'}
-        inputMode={type === 'email' ? 'email' : 'tel'}
-        placeholder={type === 'email' ? 'you@example.com' : '+237 612 345 678'}
-        aria-label={type === 'email' ? 'Email address' : 'WhatsApp number'}
+        type="text"
+        inputMode="text"
+        autoComplete="email"
+        placeholder={placeholder}
+        aria-label="Email ou WhatsApp"
         value={value}
         onChange={(event) => setValue(event.target.value)}
       />
       <button type="submit" disabled={status.kind === 'pending'}>
-        {status.kind === 'pending' ? 'Joining…' : ctaLabel}
+        {status.kind === 'pending' ? '…' : ctaLabel}
       </button>
       {status.kind === 'error' && <p role="alert">{status.message}</p>}
-      {status.kind === 'success' && <p role="status">You're on the list — we'll be in touch.</p>}
+      {status.kind === 'success' && <p role="status">{successMessage}</p>}
     </form>
   );
 }
