@@ -34,3 +34,9 @@ export function validateWaitlistEntry(body: unknown): WaitlistEntryResult {
   const normalized = type === 'email' ? normalizeEmail(value) : normalizeWhatsApp(value);
   return normalized === null ? { ok: false, error } : { ok: true, type, value: normalized };
 }
+
+export function detectWaitlistType(value: string): WaitlistType | null {
+  if (normalizeEmail(value) !== null) return 'email';
+  if (normalizeWhatsApp(value) !== null) return 'whatsapp';
+  return null;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeEmail, normalizeWhatsApp, validateWaitlistEntry } from './validation';
+import { detectWaitlistType, normalizeEmail, normalizeWhatsApp, validateWaitlistEntry } from './validation';
 
 describe('normalizeEmail', () => {
   it('trims and lowercases a valid address', () => {
@@ -35,5 +35,19 @@ describe('validateWaitlistEntry', () => {
       ok: false,
       error: 'Choose email or WhatsApp',
     });
+  });
+});
+
+describe('detectWaitlistType', () => {
+  it('detects an email address', () => {
+    expect(detectWaitlistType(' User@Example.COM ')).toBe('email');
+  });
+
+  it('detects a formatted WhatsApp number', () => {
+    expect(detectWaitlistType('+237 612 345 678')).toBe('whatsapp');
+  });
+
+  it('returns null for input that is neither', () => {
+    expect(detectWaitlistType('hello world')).toBeNull();
   });
 });
