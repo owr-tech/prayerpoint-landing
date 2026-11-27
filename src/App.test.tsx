@@ -8,7 +8,7 @@ describe('landing page from the Claude Design frame', () => {
     expect(screen.getByRole('banner')).toHaveTextContent('Prayerpoint');
     expect(screen.getByRole('button', { name: "Rejoindre la liste d'attente" })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Ne prie plus seul. Retrouve ceux qui prient près de toi.',
+      'Ne prie pas seulement toi seul. Retrouve ceux qui prient près de toi.',
     );
     expect(screen.getAllByText('Bientôt sur Play Store et App Store').length).toBeGreaterThan(0);
     expect(screen.getByText(/Prayerpoint te connecte à des points de prière autour de toi/)).toBeInTheDocument();
@@ -24,11 +24,11 @@ describe('landing page from the Claude Design frame', () => {
 
   it('renders the five feature cards from the markdown', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Une application pour prier ensemble' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Une application pour prier et témoigner Jésus ensemble' })).toBeInTheDocument();
     const cards = document.querySelectorAll('.feature-card');
     expect(cards).toHaveLength(5);
     expect(cards[0]).toHaveTextContent('Trouve un point de prière');
-    expect(cards[4]).toHaveTextContent('Reçois des idées pour créer');
+    expect(cards[4]).toHaveTextContent('Recevoir des idées pour créer');
     expect(cards[4]).toHaveTextContent('Reçois des idées divines pour créer des solutions');
   });
 
@@ -60,7 +60,7 @@ describe('landing page from the Claude Design frame', () => {
 
   it('uses the design grid and row spacing in the features section', () => {
     render(<App />);
-    const section = screen.getByRole('heading', { name: 'Une application pour prier ensemble' }).closest('section')!;
+    const section = screen.getByRole('heading', { name: 'Une application pour prier et témoigner Jésus ensemble' }).closest('section')!;
     expect(section).toHaveClass('gap-10', 'lg:h-[800px]');
     const grid = section.querySelector('.grid')!;
     expect(grid.parentElement).toHaveClass('flex', 'flex-col', 'gap-10');
@@ -75,7 +75,7 @@ describe('landing page from the Claude Design frame', () => {
 
   it('places the app screens showcase between features and the yellow band', () => {
     render(<App />);
-    const features = screen.getByRole('heading', { name: 'Une application pour prier ensemble' });
+    const features = screen.getByRole('heading', { name: 'Une application pour prier et témoigner Jésus ensemble' });
     const screens = screen.getByRole('heading', { name: 'Découvre les premiers écrans' });
     const band = screen.getByRole('heading', { name: 'Prier. Évangéliser. Créer.' });
     expect(features.compareDocumentPosition(screens) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

@@ -4,9 +4,9 @@ tagline: Prier, Évangéliser, Créer
 ctaLabel: Je rejoins la liste
 topbarCta: Rejoindre la liste d'attente
 storeNote: Bientôt sur Play Store et App Store
-headline: Ne prie plus seul. Retrouve ceux qui prient près de toi.
+headline: Ne prie pas seulement toi seul. Retrouve ceux qui prient près de toi.
 intro: Prayerpoint te connecte à des points de prière autour de toi, à une communauté qui porte tes requêtes et à des frères et sœurs qui ont soif de Jésus comme toi.
-featuresTitle: Une application pour prier ensemble
+featuresTitle: Une application pour prier et témoigner Jésus ensemble
 bandTitle: Prier. Évangéliser. Créer.
 bandBody: Une communauté non confessionnelle qui cherche ensemble le royaume de Dieu et sa justice.
 closingTitle: Sois parmi les premiers
