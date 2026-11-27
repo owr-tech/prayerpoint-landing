@@ -48,6 +48,16 @@ describe('landing page from the Claude Design frame', () => {
     }
   });
 
+  it('uses the updated design copy and places the FAQ before the closing form', () => {
+    render(<App />);
+    expect(screen.getByText(/Prayerpoint te suggère des versets bibliques en lien avec ta requète/)).toBeInTheDocument();
+    const band = screen.getByRole('heading', { name: 'Prier. Évangéliser. Créer.' });
+    const faq = screen.getByRole('heading', { name: 'Questions fréquentes' });
+    const closing = screen.getByRole('heading', { name: 'Sois parmi les premiers' });
+    expect(band.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(faq.compareDocumentPosition(closing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('uses the design grid and row spacing in the features section', () => {
     render(<App />);
     const section = screen.getByRole('heading', { name: 'Une application pour prier ensemble' }).closest('section')!;

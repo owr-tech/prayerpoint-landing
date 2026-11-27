@@ -2,6 +2,7 @@ import raw from '../content/app-info.md?raw';
 import { Button } from '@/components/ui/button';
 import { AppScreens } from './components/AppScreens';
 import { BrandMark } from './components/BrandMark';
+import { FaqSection } from './components/FaqSection';
 import { WaitlistForm } from './components/WaitlistForm';
 import { parseAppInfo } from './lib/appInfo';
 import './App.css';
@@ -104,6 +105,8 @@ export default function App() {
         </h2>
         <p className="text-lg sm:text-xl">{copy('bandBody', 'Une communauté non confessionnelle.')}</p>
       </section>
+
+      <FaqSection />
 
       <section className="bg-muted px-5 py-16 text-center sm:px-20 sm:py-[72px]">
         <h2 className="font-heading text-[32px] font-bold sm:text-[40px]">

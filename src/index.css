@@ -138,3 +138,7 @@ body { margin: 0; }
     @apply font-sans;
   }
 }
+
+summary::-webkit-details-marker { display: none; }
+details[open] .pm { transform: rotate(45deg); }
+summary:focus-visible { outline: 3px solid #D62828; outline-offset: 2px; }

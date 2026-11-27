@@ -18,7 +18,7 @@ footerNote: © 2026 Prayerpoint · Bientôt sur Play Store et App Store
 
 ## Cards
 - Trouve un point de prière :: Découvre les points de prière dans un rayon de 15 km autour de toi et rejoins la communauté du lieu.
-- Partage tes requêtes :: Soumets une requête pour toi ou pour un proche, en restant anonyme si tu le souhaites. Des versets t'accompagnent.
+- Partage tes requêtes :: Soumets une requête pour toi ou pour un proche, en restant anonyme si tu le souhaites. Prayerpoint te suggère des versets bibliques en lien avec ta requète.
 - Grandis dans la foi :: Les prédicateurs de ton groupe partagent la Parole pour raviver la flamme de ta prière.
 - Témoigne de Christ :: Pars évangéliser avec d'autres croyants dans les écoles, les marchés, les hôpitaux et les lieux de travail.
 - Reçois des idées pour créer :: Reçois des idées divines pour créer des solutions qui résolvent les problèmes de ta génération.
