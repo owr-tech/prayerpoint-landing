@@ -5,7 +5,7 @@ import App from './App';
 describe('landing page', () => {
   it('renders the French hero with the accented word and single form', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Viens, prie ensemble.');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Viens, prions ensemble.');
     expect(screen.getByText('LISTE D\'ATTENTE')).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Email ou WhatsApp' })).toHaveAttribute(
       'placeholder',
@@ -13,12 +13,22 @@ describe('landing page', () => {
     );
   });
 
-  it('renders the three numbered facts from the Markdown file', () => {
+  it('renders the four feature cards from the Markdown file', () => {
     render(<App />);
-    expect(document.querySelectorAll('.fact')).toHaveLength(3);
-    expect(document.querySelector('.fact strong')?.textContent).toBe('15 km');
-    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(document.querySelectorAll('.fact')).toHaveLength(4);
+    expect(document.querySelector('.fact strong')?.textContent).toBe('01');
+    expect(screen.getByText('Des points de prière près de chez toi, dans ton quartier ou ta ville.')).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/€|gratuit|prix|argent/i);
+  });
+
+  it('renders the new Prayer Point copy without raw markdown markers', () => {
+    render(<App />);
+    expect(screen.getByText('Une génération en prière. Une génération qui transforme son environnement.')).toBeInTheDocument();
+    expect(screen.getByText('La foi en Christ • La sainteté • L\'amour de Dieu • Le Saint-Esprit.')).toBeInTheDocument();
+    expect(screen.getByText('PRAYER POINT — Prions ensemble. Grandissons ensemble. Impactons notre génération.')).toBeInTheDocument();
+    expect(screen.getByText('Entretiens ta flamme spirituelle.')).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain('**');
+    expect(document.body.textContent).not.toContain('### ');
   });
 
   it('renders the phone preview product proof', () => {

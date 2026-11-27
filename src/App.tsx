@@ -19,7 +19,7 @@ export default function App() {
       <section className="hero">
         <p className="eyebrow">{copy('eyebrow', "LISTE D'ATTENTE")}</p>
         <h1>
-          {copy('headline', 'Viens, prie')} <span>{copy('headlineAccent', 'ensemble.')}</span>
+          {copy('headline', 'Viens, prions')} <span>{copy('headlineAccent', 'ensemble.')}</span>
         </h1>
         <p className="intro">{copy('intro', info.tagline)}</p>
         <WaitlistForm
@@ -31,15 +31,12 @@ export default function App() {
       </section>
 
       <section className="facts" aria-label="En bref">
-        {info.features.map((fact, index) => {
-          const [value, ...rest] = fact.split(' — ');
-          return (
-            <div className="fact" key={index}>
-              <strong>{value}</strong>
-              <span>{rest.join(' — ')}</span>
-            </div>
-          );
-        })}
+        {info.features.map((fact, index) => (
+          <div className="fact" key={index}>
+            <strong>{String(index + 1).padStart(2, '0')}</strong>
+            <span>{fact}</span>
+          </div>
+        ))}
       </section>
 
       <section className="preview">
@@ -57,12 +54,21 @@ export default function App() {
         ))}
       </section>
 
-      {info.about.length > 0 && (
-        <section className="about" aria-label="À propos">
-          <h2>À propos</h2>
-          {info.about.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        </section>
-      )}
+      <section className="about" aria-label="À propos">
+        <h2>À propos</h2>
+        {info.about.map((block, index) => {
+          if (block.kind === 'heading') return <h3 key={index}>{block.text}</h3>;
+          if (block.kind === 'lead') return <p className="lead" key={index}>{block.text}</p>;
+          if (block.kind === 'list') {
+            return (
+              <ul key={index}>
+                {block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}
+              </ul>
+            );
+          }
+          return <p key={index}>{block.text}</p>;
+        })}
+      </section>
 
       <footer className="footer">
         <BrandMark />

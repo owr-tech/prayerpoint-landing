@@ -1,10 +1,16 @@
+export type AboutBlock =
+  | { kind: 'heading'; text: string }
+  | { kind: 'lead'; text: string }
+  | { kind: 'list'; items: string[] }
+  | { kind: 'paragraph'; text: string };
+
 export interface AppInfo {
   title: string;
   tagline: string;
   ctaLabel: string;
   copy: Record<string, string>;
   features: string[];
-  about: string[];
+  about: AboutBlock[];
   values: Array<{ title: string; body: string }>;
 }
 
@@ -55,7 +61,22 @@ export function parseAppInfo(raw: string): AppInfo {
     if (section === 'features' && trimmed.startsWith('- ')) {
       result.features.push(trimmed.slice(2).trim());
     } else if (section === 'about') {
-      result.about.push(trimmed);
+      if (trimmed.startsWith('# ') || trimmed.startsWith('### ')) {
+        const hashes = trimmed.startsWith('### ') ? 4 : 2;
+        result.about.push({ kind: 'heading', text: trimmed.slice(hashes).trim() });
+      } else if (trimmed.startsWith('**') && trimmed.endsWith('**')) {
+        result.about.push({ kind: 'lead', text: trimmed.slice(2, -2).trim() });
+      } else if (trimmed.startsWith('- ')) {
+        const item = trimmed.slice(2).trim();
+        const previous = result.about[result.about.length - 1];
+        if (previous && previous.kind === 'list') {
+          previous.items.push(item);
+        } else {
+          result.about.push({ kind: 'list', items: [item] });
+        }
+      } else {
+        result.about.push({ kind: 'paragraph', text: trimmed });
+      }
     } else if (section === 'values' && trimmed.startsWith('- ')) {
       const item = trimmed.slice(2).trim();
       const separator = item.indexOf(' :: ');

@@ -18,7 +18,18 @@ headlineAccent: ensemble.
 - Témoigner de Christ :: Laisse l'amour couler.
 
 ## About
+# PRAYER POINT
+
 Prayerpoint est en cours de développement.
+
+### Une génération en prière.
+
+**Avec Prayer Point :**
+
+- Entretiens ta flamme spirituelle.
+- Rencontre des jeunes.
+
+La foi en Christ • La sainteté.
 `;
 
 describe('parseAppInfo', () => {
@@ -45,6 +56,17 @@ describe('parseAppInfo', () => {
     expect(parseAppInfo(RAW).values).toEqual([
       { title: 'Maintenir la flamme', body: 'Reste fidèle chaque jour.' },
       { title: 'Témoigner de Christ', body: "Laisse l'amour couler." },
+    ]);
+  });
+
+  it('parses headings, bold leads, bullet lists and paragraphs under ## About', () => {
+    expect(parseAppInfo(RAW).about).toEqual([
+      { kind: 'heading', text: 'PRAYER POINT' },
+      { kind: 'paragraph', text: 'Prayerpoint est en cours de développement.' },
+      { kind: 'heading', text: 'Une génération en prière.' },
+      { kind: 'lead', text: 'Avec Prayer Point :' },
+      { kind: 'list', items: ['Entretiens ta flamme spirituelle.', 'Rencontre des jeunes.'] },
+      { kind: 'paragraph', text: 'La foi en Christ • La sainteté.' },
     ]);
   });
 
