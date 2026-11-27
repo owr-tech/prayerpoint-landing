@@ -78,4 +78,15 @@ describe('parseAppInfo', () => {
     expect(info.features).toEqual([]);
     expect(info.copy).toEqual({});
   });
+
+  it('parses the five feature cards from ## Cards', () => {
+    const raw = `## Cards
+- Trouve un point de prière :: Découvre les points de prière dans un rayon de 15 km.
+- Témoigne de Christ :: Pars évangéliser avec d'autres croyants.
+`;
+    expect(parseAppInfo(raw).cards).toEqual([
+      { title: 'Trouve un point de prière', body: 'Découvre les points de prière dans un rayon de 15 km.' },
+      { title: 'Témoigne de Christ', body: "Pars évangéliser avec d'autres croyants." },
+    ]);
+  });
 });

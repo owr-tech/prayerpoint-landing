@@ -10,6 +10,7 @@ export interface AppInfo {
   ctaLabel: string;
   copy: Record<string, string>;
   features: string[];
+  cards: Array<{ title: string; body: string }>;
   about: AboutBlock[];
   values: Array<{ title: string; body: string }>;
 }
@@ -21,10 +22,10 @@ const DEFAULTS = {
 };
 
 export function parseAppInfo(raw: string): AppInfo {
-  const result: AppInfo = { ...DEFAULTS, copy: {}, features: [], about: [], values: [] };
+  const result: AppInfo = { ...DEFAULTS, copy: {}, features: [], about: [], values: [], cards: [] };
   let inFrontmatter = false;
   let seenFrontmatter = false;
-  let section: 'features' | 'about' | 'values' | null = null;
+  let section: 'features' | 'about' | 'values' | 'cards' | null = null;
 
   for (const line of raw.replace(/\r\n/g, '\n').split('\n')) {
     const trimmed = line.trim();
@@ -54,6 +55,7 @@ export function parseAppInfo(raw: string): AppInfo {
       section = heading === 'features' ? 'features'
         : heading === 'about' ? 'about'
         : heading === 'valeurs' || heading === 'values' ? 'values'
+        : heading === 'cards' ? 'cards'
         : null;
       continue;
     }
@@ -82,6 +84,15 @@ export function parseAppInfo(raw: string): AppInfo {
       const separator = item.indexOf(' :: ');
       if (separator > 0) {
         result.values.push({
+          title: item.slice(0, separator).trim(),
+          body: item.slice(separator + 4).trim(),
+        });
+      }
+    } else if (section === 'cards' && trimmed.startsWith('- ')) {
+      const item = trimmed.slice(2).trim();
+      const separator = item.indexOf(' :: ');
+      if (separator > 0) {
+        result.cards.push({
           title: item.slice(0, separator).trim(),
           body: item.slice(separator + 4).trim(),
         });
