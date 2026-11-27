@@ -10,7 +10,7 @@ headlineAccent: ensemble.
 ---
 
 ## Features
-- 0 € — C'est gratuit.
+- 15 km — Des points près de chez toi.
 - 3 — Un lieu, une heure, une communauté.
 
 ## Valeurs
@@ -38,7 +38,7 @@ describe('parseAppInfo', () => {
   });
 
   it('collects feature bullets under ## Features', () => {
-    expect(parseAppInfo(RAW).features).toEqual(['0 € — C\'est gratuit.', '3 — Un lieu, une heure, une communauté.']);
+    expect(parseAppInfo(RAW).features).toEqual(['15 km — Des points près de chez toi.', '3 — Un lieu, une heure, une communauté.']);
   });
 
   it('splits ## Valeurs bullets on the double colon separator', () => {

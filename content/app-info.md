@@ -6,7 +6,7 @@ topbarNote: BIENTÔT SUR ANDROID ET iOS
 eyebrow: LISTE D'ATTENTE
 headline: Viens, prie
 headlineAccent: ensemble.
-intro: Trouve un point de prière près de chez toi : un lieu, une heure, une communauté. C'est gratuit.
+intro: Trouve un point de prière près de chez toi : un lieu, une heure, une communauté. Rejoins ceux qui prient.
 formPlaceholder: ton email ou ton numéro WhatsApp
 invalidMessage: Saisis un email ou un numéro WhatsApp valide.
 successMessage: Tu es sur la liste — on te prévient bientôt.
@@ -15,7 +15,7 @@ footerNote: Prier. Évangéliser. Créer.
 ---
 
 ## Features
-- 0 € — Pour prier et rejoindre un point, c'est gratuit.
+- 15 km — Des points de prière près de chez toi, dans ton quartier ou ta ville.
 - 0 — Ni classement ni pression : on prie ensemble.
 - 3 — Un lieu, une heure, une communauté pour commencer.
 

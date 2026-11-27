@@ -16,8 +16,9 @@ describe('landing page', () => {
   it('renders the three numbered facts from the Markdown file', () => {
     render(<App />);
     expect(document.querySelectorAll('.fact')).toHaveLength(3);
-    expect(screen.getByText('0 €')).toBeInTheDocument();
+    expect(document.querySelector('.fact strong')?.textContent).toBe('15 km');
     expect(screen.getByText('3')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/€|gratuit|prix|argent/i);
   });
 
   it('renders the phone preview product proof', () => {
