@@ -1,36 +1,73 @@
 import raw from '../content/app-info.md?raw';
 import { parseAppInfo } from './lib/appInfo';
+import { BrandMark } from './components/BrandMark';
+import { PhonePreview } from './components/PhonePreview';
 import { WaitlistForm } from './components/WaitlistForm';
 import './App.css';
 
 const info = parseAppInfo(raw);
+const copy = (key: string, fallback: string) => info.copy[key] ?? fallback;
 
 export default function App() {
   return (
     <main className="page">
+      <header className="topbar">
+        <span className="brand"><BrandMark /> Prayerpoint</span>
+        <span className="topbar-note">{copy('topbarNote', 'BIENTÔT SUR ANDROID ET iOS')}</span>
+      </header>
+
       <section className="hero">
-        <h1>{info.title}</h1>
-        <p className="tagline">{info.tagline}</p>
-        <WaitlistForm ctaLabel={info.ctaLabel} />
+        <p className="eyebrow">{copy('eyebrow', "LISTE D'ATTENTE")}</p>
+        <h1>
+          {copy('headline', 'Viens, prie')} <span>{copy('headlineAccent', 'ensemble.')}</span>
+        </h1>
+        <p className="intro">{copy('intro', info.tagline)}</p>
+        <WaitlistForm
+          ctaLabel={info.ctaLabel}
+          placeholder={copy('formPlaceholder', 'ton email ou ton numéro WhatsApp')}
+          invalidMessage={copy('invalidMessage', 'Saisis un email ou un numéro WhatsApp valide.')}
+          successMessage={copy('successMessage', 'Tu es sur la liste — on te prévient bientôt.')}
+        />
       </section>
-      {info.features.length > 0 && (
-        <section className="features" aria-label="Features">
-          <h2>What to expect</h2>
-          <ul>
-            {info.features.map((feature, index) => (
-              <li key={index}>{feature}</li>
-            ))}
-          </ul>
-        </section>
-      )}
+
+      <section className="facts" aria-label="En bref">
+        {info.features.map((fact, index) => {
+          const [value, ...rest] = fact.split(' — ');
+          return (
+            <div className="fact" key={index}>
+              <strong>{value}</strong>
+              <span>{rest.join(' — ')}</span>
+            </div>
+          );
+        })}
+      </section>
+
+      <section className="preview">
+        <p className="eyebrow dark">DANS L'APPLICATION</p>
+        <h2>{copy('previewTitle', 'Un point de prière près de chez toi.')}</h2>
+        <PhonePreview />
+      </section>
+
+      <section className="values" aria-label="Nos valeurs">
+        {info.values.map((value) => (
+          <article className="value" key={value.title}>
+            <h3>{value.title}</h3>
+            <p>{value.body}</p>
+          </article>
+        ))}
+      </section>
+
       {info.about.length > 0 && (
-        <section className="about" aria-label="About">
-          <h2>About</h2>
-          {info.about.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
+        <section className="about" aria-label="À propos">
+          <h2>À propos</h2>
+          {info.about.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </section>
       )}
+
+      <footer className="footer">
+        <BrandMark />
+        <span>{copy('footerNote', info.tagline)}</span>
+      </footer>
     </main>
   );
 }

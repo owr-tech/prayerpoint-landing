@@ -1,9 +1,16 @@
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #1b2430;
-  background: #f7f8fb;
+  --red: #D62828;
+  --yellow: #FFD103;
+  --cream: #FFF7F0;
+  --border: #EADFD3;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --white: #FFFFFF;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--cream);
 }
 
 * { box-sizing: border-box; }
-
 body { margin: 0; }
+h1, h2, h3, button { font-family: Poppins, Inter, system-ui, sans-serif; }
