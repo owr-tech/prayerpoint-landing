@@ -36,7 +36,7 @@ export default function App() {
         </span>
         <Button
           type="button"
-          className="h-12 rounded-full px-6 font-heading text-[15px] font-semibold"
+          className="hidden h-12 rounded-full px-6 font-heading text-[15px] font-semibold sm:inline-flex"
           onClick={() => document.getElementById('waitlist')?.scrollIntoView?.({ behavior: 'smooth' })}
         >
           {copy('topbarCta', "Rejoindre la liste d'attente")}
