@@ -8,7 +8,7 @@ describe('landing page from the Claude Design frame', () => {
     expect(screen.getByRole('banner')).toHaveTextContent('Prayerpoint');
     expect(screen.getByRole('button', { name: "Rejoindre la liste d'attente" })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Ne prie pas seulement toi seul. Retrouve ceux qui prient près de toi.',
+      'Tu prie seul c'est bien. Retrouve aussi ceux qui prient près de toi.',
     );
     expect(screen.getAllByText('Bientôt sur Play Store et App Store').length).toBeGreaterThan(0);
     expect(screen.getByText(/Prayerpoint te connecte à des points de prière autour de toi/)).toBeInTheDocument();
