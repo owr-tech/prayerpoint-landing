@@ -95,7 +95,7 @@ export function WaitlistForm({
   }
 
   return (
-    <form className="flex w-full flex-col gap-4" onSubmit={handleSubmit} noValidate>
+    <form className="flex w-full flex-col gap-3.5" onSubmit={handleSubmit} noValidate>
       {showHeading && (
         <div className="flex flex-col gap-2">
           <h2 className="font-heading text-[26px] font-bold">{labels.formTitle}</h2>
@@ -110,7 +110,7 @@ export function WaitlistForm({
 
       {mode === 'whatsapp' ? (
         <FieldGroup>
-          <Field>
+          <Field className="gap-1.5">
             <FieldLabel htmlFor="waitlist-phone" className="text-[13px] font-semibold text-muted-foreground">
               {labels.phoneLabel}
             </FieldLabel>
@@ -136,7 +136,7 @@ export function WaitlistForm({
         </FieldGroup>
       ) : (
         <FieldGroup>
-          <Field>
+          <Field className="gap-1.5">
             <FieldLabel htmlFor="waitlist-email" className="text-[13px] font-semibold text-muted-foreground">
               {labels.emailLabel}
             </FieldLabel>

@@ -241,7 +241,7 @@ export function AppScreens() {
   const labels = LABELS[locale];
 
   return (
-    <section style={{ background: '#FFF1BF', padding: '72px 80px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
+    <section className="lg:h-[1060px]" style={{ background: '#FFF1BF', padding: '72px 80px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
       <h2 style={{ margin: 0, font: '700 40px Poppins, sans-serif' }}>{labels.screensTitle}</h2>
       <p style={{ margin: '0 0 28px', fontSize: 18, color: '#1A1A1A' }}>
         {labels.screensSubtitle}

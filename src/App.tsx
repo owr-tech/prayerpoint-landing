@@ -63,7 +63,7 @@ export default function App() {
         </div>
       </header>
 
-      <section className="bg-primary px-5 py-16 text-primary-foreground sm:px-20">
+      <section className="bg-primary px-5 py-16 text-primary-foreground sm:px-20 lg:h-[598px]">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 lg:grid-cols-[1fr_480px]">
           <div className="flex flex-col gap-6">
             <span className="self-start rounded-[20px] bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">
@@ -104,7 +104,7 @@ export default function App() {
 
       <AppScreens />
 
-      <section className="flex flex-col items-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20">
+      <section className="flex h-[256px] flex-col items-center justify-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20">
         <h2 className="font-heading text-[40px] font-extrabold sm:text-[56px]">
           {copy('bandTitle', 'Prier. Évangéliser. Créer.')}
         </h2>
@@ -113,14 +113,14 @@ export default function App() {
 
       <FaqSection />
 
-      <section className="bg-muted px-5 py-16 text-center sm:px-20 sm:py-[72px]">
-        <h2 className="font-heading text-[32px] font-bold sm:text-[40px]">
+      <section className="h-[524px] bg-muted px-5 py-16 text-center sm:px-20 sm:py-[72px]">
+        <h2 className="font-heading text-[32px] font-bold leading-[1.125] sm:text-[40px]">
           {copy('closingTitle', 'Sois parmi les premiers')}
         </h2>
-        <p className="mt-3 text-lg text-muted-foreground">
+        <p className="mt-3 text-lg leading-[1.2] text-muted-foreground">
           {copy('closingBody', 'Laisse ton WhatsApp ou ton email pour être prévenu du lancement.')}
         </p>
-        <div className="mx-auto mt-5 w-full max-w-[520px] rounded-3xl bg-card p-8 text-left text-card-foreground shadow-sm">
+        <div className="mx-auto mt-3 w-full max-w-[520px] rounded-3xl bg-card p-8 text-left text-card-foreground shadow-sm">
           <WaitlistForm initialMode="email" invalidMessage={invalidMessage} successMessage={successMessage} />
         </div>
       </section>
