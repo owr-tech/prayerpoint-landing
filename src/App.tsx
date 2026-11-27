@@ -1,5 +1,4 @@
 import raw from '../content/app-info.md?raw';
-import { Flame, Heart, Lightbulb, MapPin, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { AppScreens } from './components/AppScreens';
 import { BrandMark } from './components/BrandMark';
@@ -9,14 +8,28 @@ import './App.css';
 
 const info = parseAppInfo(raw);
 const copy = (key: string, fallback: string) => info.copy[key] ?? fallback;
-const FEATURE_ICONS = [MapPin, Heart, Flame, Users, Lightbulb];
+const FEATURE_ICONS = [
+  { label: 'Lieu', path: 'M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z' },
+  { label: 'Cœur', path: 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z' },
+  { label: 'Flamme', path: 'M12 2c.8 4 5 6 5 12 0 4-2.500 7-5 8-2.500-1-5-4-5-8 0-2.500 1.500-4 2.500-5.500.4 1.500 1 2.500 2 2.500C11 8 11 5 12 2z' },
+  { label: 'Groupe', path: 'M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z' },
+  { label: 'Idée', path: 'M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z' },
+];
+
+function FeatureIcon({ index }: { index: number }) {
+  const icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" role="img" aria-label={icon.label}>
+      <path d={icon.path} fill="#fff" />
+    </svg>
+  );
+}
 
 function FeatureCard({ card, index }: { card: { title: string; body: string }; index: number }) {
-  const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
   return (
     <article className="feature-card flex h-full flex-col gap-3.5 rounded-[20px] bg-muted p-7">
       <span className="flex size-14 items-center justify-center rounded-full bg-primary text-white">
-        <Icon className="size-7" aria-hidden="true" />
+        <FeatureIcon index={index} />
       </span>
       <h3 className="mt-1 font-heading text-[21px] font-semibold">{card.title}</h3>
       <p className="text-base leading-relaxed text-muted-foreground">{card.body}</p>

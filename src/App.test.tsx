@@ -41,6 +41,13 @@ describe('landing page from the Claude Design frame', () => {
     expect(document.body.textContent).not.toMatch(/€|prix|argent/i);
   });
 
+  it('uses the design feature icons with their exact labels', () => {
+    render(<App />);
+    for (const label of ['Lieu', 'Cœur', 'Flamme', 'Groupe', 'Idée']) {
+      expect(document.querySelector(`svg[aria-label="${label}"]`)).toBeTruthy();
+    }
+  });
+
   it('places the app screens showcase between features and the yellow band', () => {
     render(<App />);
     const features = screen.getByRole('heading', { name: 'Une application pour prier ensemble' });
