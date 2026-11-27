@@ -1,9 +1,9 @@
 const FAQ_ITEMS = [
   {
     question: "Qu'est-ce que Prayerpoint ?",
-    answer:
-      'Une application mobile qui rassemble ceux qui veulent prier : trouve un point de prière, rejoins une communauté et soumets tes requêtes.',
-  },
+    answer:  
+    'Prayerpoint est une application mobile qui rassemble une génération passionnée par Jésus autour de la prière, de la Parole de Dieu et de l\'évangélisation. Elle permet de trouver des points de prière, de rejoindre ou créer des communautés, de partager des requêtes, de prier ensemble et de témoigner de Christ dans son environnement. Au-delà de la croissance spirituelle, Prayerpoint encourage également les croyants à réfléchir, collaborer et développer des idées innovantes pour répondre aux défis de notre société dans des domaines tels que l\'éducation, la santé, l\'agriculture, le commerce , la technologie et bien d\'autres. Notre vision : unir une génération qui prie, qui agit et qui transforme sa société avec Christ au centre.'  
+    },
   {
     question: 'Comment trouver un point de prière près de moi ?',
     answer: 'Tu cherches parmi les points de prière situés dans un rayon de 15 km autour de ta zone.',
