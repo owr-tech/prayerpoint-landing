@@ -1,6 +1,7 @@
 import raw from '../content/app-info.md?raw';
 import { Flame, Heart, Lightbulb, MapPin, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { AppScreens } from './components/AppScreens';
 import { BrandMark } from './components/BrandMark';
 import { WaitlistForm } from './components/WaitlistForm';
 import { parseAppInfo } from './lib/appInfo';
@@ -81,6 +82,8 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <AppScreens />
 
       <section className="flex flex-col items-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20">
         <h2 className="font-heading text-[40px] font-extrabold sm:text-[56px]">

@@ -40,4 +40,15 @@ describe('landing page from the Claude Design frame', () => {
     expect(screen.getByRole('contentinfo')).toHaveTextContent('© 2026 Prayerpoint');
     expect(document.body.textContent).not.toMatch(/€|prix|argent/i);
   });
+
+  it('places the app screens showcase between features and the yellow band', () => {
+    render(<App />);
+    const features = screen.getByRole('heading', { name: 'Une application pour prier ensemble' });
+    const screens = screen.getByRole('heading', { name: 'Découvre les premiers écrans' });
+    const band = screen.getByRole('heading', { name: 'Prier. Évangéliser. Créer.' });
+    expect(features.compareDocumentPosition(screens) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screens.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText('Prie avec ta communauté')).toBeInTheDocument();
+    expect(screen.getByText('Partage ta requête')).toBeInTheDocument();
+  });
 });
