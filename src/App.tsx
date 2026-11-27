@@ -10,6 +10,19 @@ const info = parseAppInfo(raw);
 const copy = (key: string, fallback: string) => info.copy[key] ?? fallback;
 const FEATURE_ICONS = [MapPin, Heart, Flame, Users, Lightbulb];
 
+function FeatureCard({ card, index }: { card: { title: string; body: string }; index: number }) {
+  const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
+  return (
+    <article className="feature-card flex h-full flex-col gap-3.5 rounded-[20px] bg-muted p-7">
+      <span className="flex size-14 items-center justify-center rounded-full bg-primary text-white">
+        <Icon className="size-7" aria-hidden="true" />
+      </span>
+      <h3 className="mt-1 font-heading text-[21px] font-semibold">{card.title}</h3>
+      <p className="text-base leading-relaxed text-muted-foreground">{card.body}</p>
+    </article>
+  );
+}
+
 export default function App() {
   const invalidMessage = copy('invalidMessage', 'Saisis un contact valide.');
   const successMessage = copy('successMessage', 'Tu es sur la liste — on te prévient bientôt.');
@@ -55,18 +68,16 @@ export default function App() {
             {copy('featuresTitle', 'Une application pour prier ensemble')}
           </h2>
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {info.cards.map((card, index) => {
-              const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
-              return (
-                <article key={card.title} className="feature-card flex flex-col gap-3.5 rounded-[20px] bg-muted p-7">
-                  <span className="flex size-14 items-center justify-center rounded-full bg-primary text-white">
-                    <Icon className="size-7" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-1 font-heading text-[21px] font-semibold">{card.title}</h3>
-                  <p className="text-base leading-relaxed text-muted-foreground">{card.body}</p>
-                </article>
-              );
-            })}
+            {info.cards.slice(0, 3).map((card, index) => (
+              <FeatureCard key={card.title} card={card} index={index} />
+            ))}
+          </div>
+          <div className="-mt-4 flex flex-wrap justify-center gap-6">
+            {info.cards.slice(3).map((card, index) => (
+              <div key={card.title} className="w-full sm:w-[357px]">
+                <FeatureCard card={card} index={index + 3} />
+              </div>
+            ))}
           </div>
         </div>
       </section>
