@@ -10,7 +10,7 @@ describe('landing page from the Claude Design frame', () => {
     expect(screen.getByRole('banner')).toHaveTextContent('Prayerpoint');
     expect(screen.getByRole('button', { name: "Rejoindre la liste d'attente" })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      "Tu prie seul c'est bien. Retrouve aussi ceux qui prient près de toi.",
+      "Tu prie seul c'est bien. Retrouve aussi ceux qui prient près de toi, c'est encore parfait!",
     );
     expect(screen.getAllByText('Bientôt sur Play Store et App Store').length).toBeGreaterThan(0);
     expect(screen.getByText(/Prayerpoint te connecte à des points de prière autour de toi/)).toBeInTheDocument();
@@ -69,7 +69,7 @@ describe('landing page from the Claude Design frame', () => {
     );
     await user.click(screen.getByRole('button', { name: 'EN' }));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Praying on your own is good. Find those who pray near you too.',
+      'Praying on your own is good. Finding those who pray near you too is even better!',
     );
     expect(screen.getByRole('heading', { name: 'Frequently asked questions' })).toBeInTheDocument();
     expect(screen.getByText('An app to pray and witness for Jesus together')).toBeInTheDocument();

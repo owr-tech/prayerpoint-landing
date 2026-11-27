@@ -4,7 +4,7 @@ tagline: Pray. Evangelize. Create.
 ctaLabel: Join the list
 topbarCta: Join the waiting list
 storeNote: Coming soon to Play Store and App Store
-headline: Praying on your own is good. Find those who pray near you too.
+headline: Praying on your own is good. Finding those who pray near you too is even better!
 intro: Prayerpoint connects you to prayer points around you, to a community that carries your requests, and to brothers and sisters who thirst for Jesus like you do.
 featuresTitle: An app to pray and witness for Jesus together
 bandTitle: Pray. Evangelize. Create.
