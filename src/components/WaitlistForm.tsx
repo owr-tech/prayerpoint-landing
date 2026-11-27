@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { detectWaitlistType, validateWaitlistEntry, type WaitlistType } from '../lib/validation';
 
@@ -83,6 +84,7 @@ export function WaitlistForm({
       setPhone('');
       setEmail('');
       setStatus({ kind: 'success' });
+      trackEvent('waitlist_signup_success', { method: result.type });
     } catch {
       setStatus({ kind: 'error', message: invalidMessage });
     }
@@ -98,8 +100,8 @@ export function WaitlistForm({
       )}
 
       <div className="flex rounded-[26px] bg-muted p-1">
-        <ModeButton label="WhatsApp" active={mode === 'whatsapp'} onClick={() => { setMode('whatsapp'); setStatus({ kind: 'idle' }); }} />
-        <ModeButton label="Email" active={mode === 'email'} onClick={() => { setMode('email'); setStatus({ kind: 'idle' }); }} />
+        <ModeButton label="WhatsApp" active={mode === 'whatsapp'} onClick={() => { setMode('whatsapp'); setStatus({ kind: 'idle' }); trackEvent('waitlist_mode_changed', { mode: 'whatsapp' }); }} />
+        <ModeButton label="Email" active={mode === 'email'} onClick={() => { setMode('email'); setStatus({ kind: 'idle' }); trackEvent('waitlist_mode_changed', { mode: 'email' }); }} />
       </div>
 
       {mode === 'whatsapp' ? (

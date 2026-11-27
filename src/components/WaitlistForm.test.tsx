@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { trackEvent } from '@/lib/analytics';
 import { WaitlistForm } from './WaitlistForm';
+
+vi.mock('@/lib/analytics', () => ({ trackEvent: vi.fn() }));
 
 const props = {
   invalidMessage: 'Saisis un contact valide.',
@@ -11,6 +14,7 @@ const props = {
 let fetchMock: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
+  vi.clearAllMocks();
   fetchMock = vi.fn().mockResolvedValue({ ok: true });
   vi.stubGlobal('fetch', fetchMock);
 });
@@ -52,6 +56,14 @@ describe('WaitlistForm', () => {
         body: JSON.stringify({ type: 'email', value: 'user@example.com' }),
       }),
     );
+    expect(trackEvent).toHaveBeenCalledWith('waitlist_signup_success', { method: 'email' });
+  });
+
+  it('tracks a mode switch without sending any personal data', async () => {
+    const user = userEvent.setup();
+    render(<WaitlistForm {...props} />);
+    await user.click(screen.getByRole('button', { name: 'Email' }));
+    expect(trackEvent).toHaveBeenCalledWith('waitlist_mode_changed', { mode: 'email' });
   });
 
   it('shows an error and skips the request for an empty phone number', async () => {
