@@ -46,4 +46,9 @@ describe('AppScreens', () => {
     }
     expect(container.querySelector('[data-featured="true"]')).toBeTruthy();
   });
+
+  it('applies the design margin above the section', () => {
+    const { container } = render(<AppScreens />);
+    expect(container.querySelector('section')).toHaveClass('lg:mt-[127px]');
+  });
 });

@@ -3,7 +3,7 @@ import { CONTENT, FAQ_ITEMS, LABELS } from './i18n';
 
 describe('i18n content', () => {
   it('provides translated main copy for English', () => {
-    expect(CONTENT.fr.copy.headline).toBe("Tu prie seul c'est bien. Retrouve aussi ceux qui prient près de toi, c'est encore parfait!");
+    expect(CONTENT.fr.copy.headline).toBe("Ta prière personnelle compte. En communauté, elle prend une autre dimension!");
     expect(CONTENT.en.copy.headline).toBe('Praying on your own is good. Finding those who pray near you too is even better!');
     expect(CONTENT.en.copy.featuresTitle).toBe('An app to pray and witness for Jesus together');
     expect(CONTENT.en.cards).toHaveLength(5);
