@@ -7,7 +7,7 @@ export function FaqSection() {
 
   return (
     <section
-      className="flex flex-col gap-10 bg-white px-5 py-16 text-center sm:px-20 sm:py-[72px] lg:h-[940px]"
+      className="flex flex-col gap-10 bg-white px-5 py-16 text-center sm:px-20 sm:py-[72px] xl:h-[940px]"
     >
       <h2 style={{ margin: 0, textAlign: 'center', font: '700 40px Poppins, sans-serif' }}>
         {labels.faqTitle}

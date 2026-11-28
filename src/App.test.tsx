@@ -91,7 +91,7 @@ describe('landing page from the Claude Design frame', () => {
   it('uses the design grid and row spacing in the features section', () => {
     render(<App />);
     const section = screen.getByRole('heading', { name: 'Une application pour prier et témoigner Jésus ensemble' }).closest('section')!;
-    expect(section).toHaveClass('gap-10', 'lg:h-[800px]');
+    expect(section).toHaveClass('gap-10', 'xl:h-[800px]');
     const grid = section.querySelector('.grid')!;
     expect(grid.parentElement).toHaveClass('flex', 'flex-col', 'gap-10');
     expect(grid).toHaveClass('gap-6', 'lg:grid-cols-3');
@@ -120,6 +120,6 @@ describe('landing page from the Claude Design frame', () => {
     expect(screens).toHaveClass('px-5', 'py-16', 'sm:px-20', 'sm:py-[72px]');
     expect(screens.getAttribute('style')).toBeNull();
     const band = screen.getByRole('heading', { name: 'Prier. Évangéliser. Créer.' }).closest('section')!;
-    expect(band).toHaveClass('min-h-[256px]', 'lg:h-[256px]', 'py-16');
+    expect(band).toHaveClass('min-h-[256px]', 'xl:h-[256px]', 'py-16');
   });
 });

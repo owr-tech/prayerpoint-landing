@@ -69,8 +69,8 @@ export default function App() {
         </div>
       </header>
 
-      <section className="bg-primary px-5 py-16 text-primary-foreground sm:px-20 lg:h-[598px]">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 lg:grid-cols-[1fr_480px]">
+      <section className="bg-primary px-5 py-16 text-primary-foreground sm:px-20 xl:h-[598px]">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-16 xl:grid-cols-[1fr_480px]">
           <div className="flex flex-col gap-6">
             <span className="self-start rounded-[20px] bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">
               {copy('storeNote', 'Bientôt sur Play Store et App Store')}
@@ -88,7 +88,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-10 px-5 py-16 sm:px-20 sm:py-[72px] lg:h-[800px]" aria-label={labels.featuresAria}>
+      <section className="flex flex-col gap-10 px-5 py-16 sm:px-20 sm:py-[72px] xl:h-[800px]" aria-label={labels.featuresAria}>
         <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-10">
           <h2 className="text-center font-heading text-[32px] font-bold sm:text-[40px]">
             {copy('featuresTitle', 'Une application pour prier ensemble')}
@@ -112,7 +112,7 @@ export default function App() {
 
       <SecurityScreenSection />
 
-      <section className="flex min-h-[256px] flex-col items-center justify-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20 lg:h-[256px]">
+      <section className="flex min-h-[256px] flex-col items-center justify-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20 xl:h-[256px]">
         <h2 className="font-heading text-[40px] font-extrabold sm:text-[56px]">
           {copy('bandTitle', 'Prier. Évangéliser. Créer.')}
         </h2>

@@ -242,7 +242,7 @@ export function AppScreens() {
   const labels = LABELS[locale];
 
   return (
-    <section className="flex flex-col items-center gap-3 bg-[#FFF1BF] px-5 py-16 text-center sm:px-20 sm:py-[72px] lg:mt-[127px] lg:h-[1060px]">
+    <section className="flex flex-col items-center gap-3 bg-[#FFF1BF] px-5 py-16 text-center sm:px-20 sm:py-[72px] xl:mt-[127px] xl:h-[1060px]">
       <h2 className="m-0 font-heading text-[32px] font-bold sm:text-[40px]">{labels.screensTitle}</h2>
       <p className="mt-0 mb-7 text-base text-[#1A1A1A] sm:text-[18px]">
         {labels.screensSubtitle}
