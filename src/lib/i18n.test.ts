@@ -15,8 +15,8 @@ describe('i18n content', () => {
     expect(LABELS.fr.submit).toBe('Je rejoins la liste');
     expect(LABELS.en.submit).toBe('Join the list');
     expect(LABELS.en.emailPlaceholder).toBe('you@example.com');
-    expect(FAQ_ITEMS.fr).toHaveLength(10);
-    expect(FAQ_ITEMS.en).toHaveLength(10);
+    expect(FAQ_ITEMS.fr).toHaveLength(11);
+    expect(FAQ_ITEMS.en).toHaveLength(11);
     expect(FAQ_ITEMS.en[0].question).toBe('What is Prayerpoint?');
     expect(FAQ_ITEMS.en[0].answer).toContain('prayer point');
   });
