@@ -8,6 +8,8 @@ export interface UiLabels {
   whatsapp: string;
   email: string;
   faqTitle: string;
+  securityTitle: string;
+  securityCaption: string;
   formTitle: string;
   formSubtitle: string;
   phoneLabel: string;
@@ -44,6 +46,8 @@ export const LABELS: Record<Locale, UiLabels> = {
     whatsapp: 'WhatsApp',
     email: 'Email',
     faqTitle: 'Questions fréquentes',
+    securityTitle: 'Vérification et sécurité',
+    securityCaption: 'Vérifie ton identité',
     formTitle: 'Rejoins la liste d’attente',
     formSubtitle: 'Sois prévenu dès que l’application est prête.',
     phoneLabel: 'Ton numéro WhatsApp',
@@ -68,6 +72,8 @@ export const LABELS: Record<Locale, UiLabels> = {
     whatsapp: 'WhatsApp',
     email: 'Email',
     faqTitle: 'Frequently asked questions',
+    securityTitle: 'Verification and security',
+    securityCaption: 'Verify your identity',
     formTitle: 'Join the waiting list',
     formSubtitle: 'Be notified as soon as the app is ready.',
     phoneLabel: 'Your WhatsApp number',
@@ -140,6 +146,11 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
       answer:
         "Elle est en construction et sera sur Play Store et App Store. Laisse ton WhatsApp ou ton email dans la liste d'attente pour être prévenu du lancement.",
     },
+    {
+      question: 'Comment évitez-vous les contenus NSFW ?',
+      answer:
+        "La sécurité passe par la vérification d'identité (carte d'identité, passeport ou permis de conduire), l'évaluation de chaque rencontre de prière et le signalement des problèmes. Les contenus contraires à la Bible et à nos CGU sont modérés, les rencontres se font dans des lieux publics et les mineurs sont protégés.",
+    },
   ],
   en: [
     {
@@ -189,6 +200,11 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
       question: 'When will the app be available?',
       answer:
         'It is under development and will be on Play Store and App Store. Leave your WhatsApp or email in the waiting list to be notified at launch.',
+    },
+    {
+      question: 'How do you prevent NSFW content?',
+      answer:
+        "Safety is enforced through identity verification (ID card, passport or driver's license), reviews of every prayer meeting and problem reporting. Content against the Bible and our terms is moderated, meetings take place in public spaces and minors are protected.",
     },
   ],
 };

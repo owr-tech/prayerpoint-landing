@@ -3,6 +3,7 @@ import { AppScreens } from './components/AppScreens';
 import { BrandMark } from './components/BrandMark';
 import { FaqSection } from './components/FaqSection';
 import { LocaleSwitcher } from './components/LocaleSwitcher';
+import { SecurityScreenSection } from './components/SecurityScreenSection';
 import { WaitlistForm } from './components/WaitlistForm';
 import { CONTENT, LABELS } from './lib/i18n';
 import { useLocale } from './lib/locale';
@@ -103,6 +104,8 @@ export default function App() {
       </section>
 
       <AppScreens />
+
+      <SecurityScreenSection />
 
       <section className="flex h-[256px] flex-col items-center justify-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20">
         <h2 className="font-heading text-[40px] font-extrabold sm:text-[56px]">

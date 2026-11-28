@@ -24,8 +24,9 @@ describe('analytics', () => {
     expect(posthog.capture).not.toHaveBeenCalled();
   });
 
-  it('initialises once with the EU host and captures non-identifying events', async () => {
+  it('initialises once with the configured host and captures non-identifying events', async () => {
     vi.stubEnv('VITE_PUBLIC_POSTHOG_KEY', 'phc_test');
+    vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', 'https://eu.i.posthog.com');
     const { posthog, analytics } = await loadAnalytics();
     analytics.initAnalytics();
     analytics.initAnalytics();
