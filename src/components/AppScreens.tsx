@@ -50,9 +50,10 @@ function PhoneFrame({
   children: ReactNode;
 }) {
   return (
-    <figure className="m-0 flex flex-col items-center gap-5 text-center">
+    <figure className={`m-0 flex flex-col items-center gap-5 text-center phone-figure${featured ? ' phone-figure--featured' : ''}`}>
       <div
         data-featured={featured ? 'true' : undefined}
+        className={featured ? 'phone-frame phone-frame--featured' : 'phone-frame phone-frame--small'}
         style={{
           background: '#1A1A1A',
           borderRadius: featured ? 43 : 35,
@@ -73,7 +74,7 @@ function PhoneFrame({
             background: '#fff',
           }}
         >
-          <div style={{ width: 390, height: 844, transform: `scale(${featured ? 0.8 : 0.62})`, transformOrigin: '0 0' }}>
+          <div className={featured ? 'phone-screen phone-screen--featured' : 'phone-screen phone-screen--small'} style={{ width: 390, height: 844, transform: `scale(${featured ? 0.8 : 0.62})`, transformOrigin: '0 0' }}>
             <div style={SCREEN_STYLE}>{children}</div>
           </div>
         </div>
@@ -241,9 +242,9 @@ export function AppScreens() {
   const labels = LABELS[locale];
 
   return (
-    <section className="lg:mt-[127px] lg:h-[1060px]" style={{ background: '#FFF1BF', padding: '72px 80px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center' }}>
-      <h2 style={{ margin: 0, font: '700 40px Poppins, sans-serif' }}>{labels.screensTitle}</h2>
-      <p style={{ margin: '0 0 28px', fontSize: 18, color: '#1A1A1A' }}>
+    <section className="flex flex-col items-center gap-3 bg-[#FFF1BF] px-5 py-16 text-center sm:px-20 sm:py-[72px] lg:mt-[127px] lg:h-[1060px]">
+      <h2 className="m-0 font-heading text-[32px] font-bold sm:text-[40px]">{labels.screensTitle}</h2>
+      <p className="mt-0 mb-7 text-base text-[#1A1A1A] sm:text-[18px]">
         {labels.screensSubtitle}
       </p>
       <div className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:gap-14">

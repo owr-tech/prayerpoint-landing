@@ -12,8 +12,9 @@ export function SecurityScreenSection() {
       className="flex flex-col items-center gap-10 bg-[#FFF1BF] px-5 py-16 text-center sm:px-20 sm:py-[72px]"
     >
       <h2 className="font-heading text-[32px] font-bold sm:text-[40px]">{labels.securityTitle}</h2>
-      <figure className="m-0 flex flex-col items-center gap-5">
+      <figure className="m-0 flex flex-col items-center gap-5 phone-figure phone-figure--featured">
         <div
+          className="phone-frame phone-frame--featured"
           style={{
             background: '#1A1A1A',
             borderRadius: 43,
@@ -32,7 +33,7 @@ export function SecurityScreenSection() {
               background: '#fff',
             }}
           >
-            <div style={{ width: 390, height: 844, transform: 'scale(0.8)', transformOrigin: '0 0' }}>
+            <div className="phone-screen phone-screen--featured" style={{ width: 390, height: 844, transform: 'scale(0.8)', transformOrigin: '0 0' }}>
               <div
                 style={{
                   width: 390,

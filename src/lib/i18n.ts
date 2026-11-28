@@ -10,6 +10,13 @@ export interface UiLabels {
   faqTitle: string;
   securityTitle: string;
   securityCaption: string;
+  consentTitle: string;
+  consentText: string;
+  consentAccept: string;
+  consentRefuse: string;
+  consentSettings: string;
+  consentPrivacy: string;
+  consentFooter: string;
   formTitle: string;
   formSubtitle: string;
   phoneLabel: string;
@@ -48,6 +55,13 @@ export const LABELS: Record<Locale, UiLabels> = {
     faqTitle: 'Questions fréquentes',
     securityTitle: 'Vérification et sécurité',
     securityCaption: 'Vérifie ton identité',
+    consentTitle: 'Confidentialité',
+    consentText: 'Nous utilisons des outils d’analyse pour comprendre la visite du site. Rien n’est activé avant ton choix. Tu peux changer d’avis à tout moment ; ce choix est conservé 6 mois.',
+    consentAccept: 'Accepter',
+    consentRefuse: 'Refuser',
+    consentSettings: 'Paramètres',
+    consentPrivacy: 'Politique de confidentialité',
+    consentFooter: 'Gérer les cookies',
     formTitle: 'Rejoins la liste d’attente',
     formSubtitle: 'Sois prévenu dès que l’application est prête.',
     phoneLabel: 'Ton numéro WhatsApp',
@@ -74,6 +88,13 @@ export const LABELS: Record<Locale, UiLabels> = {
     faqTitle: 'Frequently asked questions',
     securityTitle: 'Verification and security',
     securityCaption: 'Verify your identity',
+    consentTitle: 'Privacy',
+    consentText: 'We use analytics tools to understand visits to this site. Nothing is enabled before you choose. You can change your mind at any time; this choice is kept for 6 months.',
+    consentAccept: 'Accept',
+    consentRefuse: 'Decline',
+    consentSettings: 'Settings',
+    consentPrivacy: 'Privacy policy',
+    consentFooter: 'Manage cookies',
     formTitle: 'Join the waiting list',
     formSubtitle: 'Be notified as soon as the app is ready.',
     phoneLabel: 'Your WhatsApp number',
@@ -101,7 +122,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Qu'est-ce que Prayerpoint ?",
       answer:
-        'Prayerpoint est une application mobile  qui permet de trouver des points de prière, de rejoindre ou créer des communautés, de partager des requêtes, de prier ensemble et de témoigner de Christ dans son environnement.',
+        'Prayerpoint est une application mobile  qui permet de trouver des points de prière, de rejoindre ou créer des communautés, de partager des requêtes, de prier ensemble et de témoigner de Christ dans sa zone.',
     },
     {
       question: 'Notre vision',

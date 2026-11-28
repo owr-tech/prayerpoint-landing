@@ -142,3 +142,13 @@ body { margin: 0; }
 summary::-webkit-details-marker { display: none; }
 details[open] .pm { transform: rotate(45deg); }
 summary:focus-visible { outline: 3px solid #D62828; outline-offset: 2px; }
+
+@media (max-width: 359px) {
+  .hero-title { font-size: 34px !important; }
+  .phone-frame { overflow: hidden; }
+  .phone-frame--featured { width: 262px !important; height: 544px !important; }
+  .phone-screen--featured { transform: scale(0.62) !important; }
+  .phone-frame--small { width: 215px !important; height: 442px !important; }
+  .phone-screen--small { transform: scale(0.5) !important; }
+  .phone-figure figcaption { font-size: 18px; }
+}

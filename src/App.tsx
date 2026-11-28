@@ -1,10 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { AppScreens } from './components/AppScreens';
 import { BrandMark } from './components/BrandMark';
+import { ConsentBanner } from './components/ConsentBanner';
 import { FaqSection } from './components/FaqSection';
 import { LocaleSwitcher } from './components/LocaleSwitcher';
+import { PrivacyPage } from './components/PrivacyPage';
 import { SecurityScreenSection } from './components/SecurityScreenSection';
 import { WaitlistForm } from './components/WaitlistForm';
+import { CONSENT_OPEN_EVENT } from './lib/consent';
 import { CONTENT, LABELS } from './lib/i18n';
 import { useLocale } from './lib/locale';
 import './App.css';
@@ -45,6 +48,8 @@ export default function App() {
   const invalidMessage = copy('invalidMessage', 'Saisis un contact valide.');
   const successMessage = copy('successMessage', 'Tu es sur la liste — on te prévient bientôt.');
 
+  if (window.location.pathname === '/privacy') return <PrivacyPage />;
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <header className="flex h-[84px] items-center justify-between gap-4 px-5 sm:px-20">
@@ -70,7 +75,7 @@ export default function App() {
             <span className="self-start rounded-[20px] bg-secondary px-4 py-2 text-sm font-semibold text-secondary-foreground">
               {copy('storeNote', 'Bientôt sur Play Store et App Store')}
             </span>
-            <h1 className="font-heading text-[40px] font-extrabold leading-[1.08] text-balance sm:text-[56px]">
+            <h1 className="hero-title font-heading text-[40px] font-extrabold leading-[1.08] text-balance sm:text-[56px]">
               {copy('headline', 'Ne prie plus seul. Retrouve ceux qui prient près de toi.')}
             </h1>
             <p className="text-lg leading-relaxed text-balance sm:text-xl">
@@ -107,7 +112,7 @@ export default function App() {
 
       <SecurityScreenSection />
 
-      <section className="flex h-[256px] flex-col items-center justify-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20">
+      <section className="flex min-h-[256px] flex-col items-center justify-center gap-3 bg-secondary px-5 py-16 text-center text-secondary-foreground sm:px-20 lg:h-[256px]">
         <h2 className="font-heading text-[40px] font-extrabold sm:text-[56px]">
           {copy('bandTitle', 'Prier. Évangéliser. Créer.')}
         </h2>
@@ -136,7 +141,16 @@ export default function App() {
         <span className="text-sm text-muted-foreground">
           {copy('footerNote', '© 2026 Prayerpoint · Bientôt sur Play Store et App Store')}
         </span>
+        <Button
+          type="button"
+          variant="ghost"
+          className="text-sm text-background underline underline-offset-2"
+          onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+        >
+          {labels.consentFooter}
+        </Button>
       </footer>
+      <ConsentBanner />
     </main>
   );
 }

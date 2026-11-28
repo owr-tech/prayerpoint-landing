@@ -50,6 +50,12 @@ describe('landing page from the Claude Design frame', () => {
     }
   });
 
+  it('shows the consent banner and a footer control to reopen it', () => {
+    render(<App />);
+    expect(screen.getByRole('dialog', { name: 'Confidentialité' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Gérer les cookies' })).toBeInTheDocument();
+  });
+
   it('uses the updated design copy and places the FAQ before the closing form', () => {
     render(<App />);
     expect(screen.getByText(/Prayerpoint te suggère des versets bibliques en lien avec ta requète/)).toBeInTheDocument();
@@ -106,5 +112,14 @@ describe('landing page from the Claude Design frame', () => {
     expect(screens.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText('Prie avec ta communauté')).toBeInTheDocument();
     expect(screen.getByText('Partage ta requête')).toBeInTheDocument();
+  });
+
+  it('uses mobile-safe spacing in the screens and yellow-band sections', () => {
+    render(<App />);
+    const screens = screen.getByRole('heading', { name: 'Découvre les premiers écrans' }).closest('section')!;
+    expect(screens).toHaveClass('px-5', 'py-16', 'sm:px-20', 'sm:py-[72px]');
+    expect(screens.getAttribute('style')).toBeNull();
+    const band = screen.getByRole('heading', { name: 'Prier. Évangéliser. Créer.' }).closest('section')!;
+    expect(band).toHaveClass('min-h-[256px]', 'lg:h-[256px]', 'py-16');
   });
 });
