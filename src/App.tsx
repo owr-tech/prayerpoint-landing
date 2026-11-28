@@ -113,7 +113,7 @@ export default function App() {
 
       <FaqSection />
 
-      <section className="h-[524px] bg-muted px-5 py-16 text-center sm:px-20 sm:py-[72px]">
+      <section className="h-[524px] bg-muted px-5 py-16 text-center sm:px-20 sm:py-[72px] lg:mt-[179px]">
         <h2 className="font-heading text-[32px] font-bold leading-[1.125] sm:text-[40px]">
           {copy('closingTitle', 'Sois parmi les premiers')}
         </h2>

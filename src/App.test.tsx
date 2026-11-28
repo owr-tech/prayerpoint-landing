@@ -76,6 +76,12 @@ describe('landing page from the Claude Design frame', () => {
     expect(screen.getAllByRole('button', { name: 'Join the list' })).toHaveLength(2);
   });
 
+  it('applies the design gap after the FAQ section', () => {
+    render(<App />);
+    const sections = document.querySelectorAll('main > section');
+    expect(sections[sections.length - 1]).toHaveClass('lg:mt-[179px]');
+  });
+
   it('uses the design grid and row spacing in the features section', () => {
     render(<App />);
     const section = screen.getByRole('heading', { name: 'Une application pour prier et témoigner Jésus ensemble' }).closest('section')!;
